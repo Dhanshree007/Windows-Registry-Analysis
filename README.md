@@ -1,4 +1,3 @@
-# Windows-Registry-Analysis
 # Windows Registry Forensics: Analysis of Registry Hives and User Activity
 
 ## 1. Objective
