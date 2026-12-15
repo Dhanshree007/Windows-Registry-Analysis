@@ -1,48 +1,59 @@
-# Windows Registry Forensics: Analysis of Registry Hives and User Activity
+# Windows Registry Forensics
 
 ## 1. Objective
 
-To examine important Windows Registry hives, including SYSTEM, SOFTWARE, SAM, SECURITY, and NTUSER.DAT, to identify system configuration details, user activity, recently accessed files, program execution history, and potential persistence mechanisms during a forensic investigation.
+To examine Windows Registry hives and forensic artefact keys to identify system configuration details, user activity, recently accessed files, application execution history, and persistence mechanisms.
 
-## 2. Theory and Key Concepts
+The practical focuses on analysing the SYSTEM, SOFTWARE, SAM, SECURITY, and NTUSER.DAT registry hives for digital forensic investigation.
 
-### Windows Registry
+## 2. Theory and Concepts
 
-The Windows Registry is a hierarchical database that stores operating system settings, hardware configurations, user preferences, and application-related information. It plays an important role in digital forensic investigations by providing traces of system and user activity.
+### 2.1 Windows Registry
 
-### Important Registry Hives
+The Windows Registry is a hierarchical database that stores low-level operating system configurations, hardware settings, user preferences, and application information.
 
-- **SAM (Security Account Manager):** Stores local user account information and related security data.
-- **SYSTEM:** Contains system startup configuration, hardware information, services, and control settings.
-- **SOFTWARE:** Stores information about installed applications and system-wide software configurations.
-- **SECURITY:** Contains local security policies and security-related configuration information.
-- **NTUSER.DAT:** Stores user-specific registry settings, preferences, and activity-related artifacts.
+### 2.2 Important Registry Hives
 
-### Forensic Significance
+| Registry Hive | Forensic Significance |
+|---|---|
+| SAM | Stores local user account information and security-related data. |
+| SYSTEM | Contains boot configuration, hardware information, services, and control sets. |
+| SOFTWARE | Stores installed application details and system-wide configurations. |
+| SECURITY | Contains local security policy and security-related information. |
+| NTUSER.DAT | Stores user-specific settings, preferences, and activity-related artefacts. |
 
-Windows Registry artifacts can help investigators identify:
+### 2.3 Important Forensic Artefacts
 
-- Recently accessed files and documents.
-- Programs executed by a user.
-- Applications configured to launch automatically.
-- USB device connection history.
-- Previously connected network profiles.
-- User-specific system configurations and activity.
+- **RunMRU:** Records commands entered through the Windows Run dialog.
+- **RecentDocs:** Maintains information about recently accessed documents.
+- **Run Keys:** Identifies programs configured to execute automatically during system startup.
+
+### 2.4 Forensic Significance
+
+Windows Registry analysis helps investigators:
+
+- Identify recently executed commands and applications.
+- Examine recently accessed documents.
+- Investigate application persistence mechanisms.
+- Identify connected USB storage devices.
+- Examine network configuration and connection profiles.
+- Reconstruct aspects of user activity.
 
 ## 3. Requirements and Tools Used
+
+**Operating System:** Windows
 
 **Working Directory:** `C:\Forensics_Output\`
 
 **Tools:**
-- **Registry Editor (regedit):** Used to navigate and inspect Windows Registry keys and values.
-- **Command Prompt (CMD):** Used for directory creation, registry queries, and output logging.
-- **PowerShell:** Available for additional registry inspection and forensic data collection.
+- Windows Registry Editor (`regedit`)
+- Command Prompt (`cmd`)
+- PowerShell
+- Windows Registry Query (`reg query`)
 
-**Environment:** Windows Operating System.
+## 4. Practical Implementation
 
-## 4. Step-by-Step Execution Procedure
-
-### Step 1: Create the Registry Analysis Output Directory
+### Step 1: Create the Registry Analysis Directory
 
 Open Command Prompt and execute:
 
@@ -50,28 +61,34 @@ Open Command Prompt and execute:
 mkdir C:\Forensics_Output\Registry_Analysis
 ```
 
+<img width="948" height="312" alt="Screenshot (951)" src="https://github.com/user-attachments/assets/04dc5889-b024-401c-9aed-e75741705d71" />
+
 **Verification:**
 
 ```cmd
 dir C:\Forensics_Output
 ```
 
-Confirm that the `Registry_Analysis` directory has been created successfully.
+The `Registry_Analysis` directory should appear in the output.
 
-### Step 2: Access the Windows Registry Editor
+<img width="1247" height="1000" alt="Screenshot (952)" src="https://github.com/user-attachments/assets/664a207d-c177-4766-ac1b-4440ec068132" />
 
-1. Press `Win + R` to open the Run dialog.
+### Step 2: Access Windows Registry Editor
+
+1. Press `Win + R`.
 2. Type `regedit` and press Enter.
 3. Navigate through the registry hierarchy.
 4. Examine the primary registry locations:
    - `HKEY_LOCAL_MACHINE (HKLM)`
    - `HKEY_CURRENT_USER (HKCU)`
 
-**Verification:** Confirm that Registry Editor opens successfully and displays the registry hierarchy.
+<img width="915" height="655" alt="Screenshot (950)" src="https://github.com/user-attachments/assets/5b97f4d7-3520-4837-9ebe-76f1de4232de" />
 
-### Step 3: Examine Important Forensic Registry Artifacts
+**Verification:** Registry Editor should open and display the hierarchical registry structure.
 
-Inspect the following registry locations to identify traces of user activity and system configuration.
+### Step 3: Examine Important Forensic Artefacts
+
+The following registry paths were selected for examination.
 
 **A. Recently Executed Commands (RunMRU)**
 
@@ -79,8 +96,9 @@ Inspect the following registry locations to identify traces of user activity and
 HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\RunMRU
 ```
 
-- Stores commands entered through the Windows Run dialog.
-- Can provide information about commands previously entered by a user.
+<img width="1244" height="1015" alt="Screenshot (972)" src="https://github.com/user-attachments/assets/4c091963-0f86-4828-96b5-f798ffade6d3" />
+
+Purpose: Identifies commands entered through the Windows Run dialog.
 
 **B. Recently Accessed Documents (RecentDocs)**
 
@@ -88,94 +106,92 @@ HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\RunMRU
 HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\RecentDocs
 ```
 
-- Maintains information about recently accessed documents.
-- Can help identify files with which a user has interacted.
+<img width="1253" height="1007" alt="Screenshot (973)" src="https://github.com/user-attachments/assets/69f04a4c-20fb-49de-914f-2accdf29bfdf" />
 
-**C. Application Auto-Start and Persistence (Run Key)**
+Purpose: Provides information about recently accessed documents.
+
+**C. Application Persistence (Run Keys)**
 
 ```text
 HKEY_LOCAL_MACHINE\Software\Microsoft\Windows\CurrentVersion\Run
 ```
 
-- Contains entries for programs configured to launch automatically during system startup.
-- Can help investigators identify potentially unwanted or suspicious startup applications.
+<img width="1252" height="1005" alt="Screenshot (976)" src="https://github.com/user-attachments/assets/ff6c0e50-6902-4e66-b85f-a7010df245c7" />
 
-**Verification:** Inspect the available registry values and associated data. Record relevant entries and timestamps where available. Note that timestamps are not available for every registry value.
+Purpose: Identifies applications configured to launch automatically during system startup.
 
-### Step 4: Export and Document Registry Findings
+**Verification:** Inspect the registry value names and associated data to identify relevant activity and application paths.
 
-**A. Export Registry Keys**
+### Step 4: Export Registry Artefacts
 
 1. Open Registry Editor.
-2. Navigate to the required forensic registry key.
-3. Right-click the selected key and choose **Export**.
-4. Save the exported file as:
+2. Navigate to the required forensic artefact key.
+3. Right-click the selected key.
+4. Choose **Export**.
+5. Save the exported file as:
 
 ```text
 registry_artifact_export.reg
 ```
 
-5. Store it in:
+<img width="1259" height="979" alt="Screenshot (979)" src="https://github.com/user-attachments/assets/bbd6aaa9-4201-4ad6-bbcc-afb6b938708f" />
+
+Save it inside:
 
 ```text
 C:\Forensics_Output\Registry_Analysis\
 ```
 
-**B. Query and Log Registry Information**
+<img width="1247" height="985" alt="Screenshot (980)" src="https://github.com/user-attachments/assets/3ab0bf2a-c3b0-4535-90b4-b1e022abb3cb" />
+<img width="1250" height="1001" alt="Screenshot (981)" src="https://github.com/user-attachments/assets/20307271-1db1-4dbe-a4be-0a144c209ef3" />
 
-Open Command Prompt and execute:
+
+### Step 5: Collect Registry Information Using Command Prompt
+
+Execute the following command to query RunMRU entries:
 
 ```cmd
 reg query "HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\RunMRU" /s > C:\Forensics_Output\Registry_Analysis\registry_log.txt
 ```
 
-This command retrieves the registry values under the specified RunMRU key and redirects the output into a text file for documentation.
+<img width="1250" height="349" alt="Screenshot (983)" src="https://github.com/user-attachments/assets/3628563d-03c2-4f8d-957e-678c01cd5813" />
+
+This command retrieves the registry entries and redirects the output into a text file.
 
 **Verification:**
 
-Navigate to the `Registry_Analysis` directory and confirm the presence of the exported `.reg` file and `registry_log.txt`.
+Navigate to:
 
-**Evidence Preservation Note:**
+```text
+C:\Forensics_Output\Registry_Analysis\
+```
 
-Exporting registry keys is useful for documentation and further examination. However, exporting individual keys is not equivalent to acquiring the original registry hive files. In a formal forensic investigation, original evidence should be preserved, acquisition methods documented, and appropriate integrity verification performed using cryptographic hashes.
+<img width="1250" height="349" alt="Screenshot (983)" src="https://github.com/user-attachments/assets/77e2d50a-a4bf-4553-999d-22b9b332398c" />
+
+Confirm the presence of:
+- `registry_artifact_export.reg`
+- `registry_log.txt`
 
 ## 5. Observations and Results
 
-- Successfully accessed Windows Registry Editor and navigated through important registry locations.
-- Examined RunMRU, RecentDocs, and application auto-start registry keys.
-- Identified registry locations containing information relevant to user activity and system configuration.
-- Exported selected registry keys for further examination and documentation.
-- Generated a text log containing the queried RunMRU registry information.
-- Verified the presence of generated output files in the designated analysis directory.
+- Successfully accessed Windows Registry Editor.
+- Examined important registry locations associated with user activity and application execution.
+- Identified RunMRU, RecentDocs, and Run Keys as relevant forensic artefacts.
+- Exported selected registry keys for documentation.
+- Generated a text log containing registry query output.
 
-**Note:** Actual registry entries and findings should be documented based on the values observed during practical execution. Empty keys or unavailable artifacts should be reported accordingly rather than treated as evidence of activity.
+## 6. Conclusion
 
-## 6. Screenshots and Evidence
+Windows Registry analysis provides valuable information for digital forensic investigations. By examining registry hives and specific artefact keys, investigators can identify user activity, application execution history, system configurations, and potential persistence mechanisms.
 
-Screenshots documenting the practical execution are maintained in a separate `screenshots` directory.
+The practical demonstrated how to navigate, inspect, export, and document Windows Registry artefacts using Registry Editor and Command Prompt.
 
-The screenshots may include:
+## 7. Skills Learned
 
-- Registry Editor interface and examined registry keys.
-- RunMRU and RecentDocs entries.
-- Application auto-start registry location.
-- Command Prompt commands and their outputs.
-- Exported registry files and generated log file.
-
-These screenshots provide visual documentation of the examination process and its results.
-
-## 7. Conclusion
-
-The practical demonstrated how Windows Registry analysis can support digital forensic investigations by providing information about user activity, recently accessed documents, program execution traces, and application persistence mechanisms.
-
-Important registry locations were examined, and selected artifacts were exported and documented for further forensic analysis.
-
-This exercise provided practical exposure to Windows Registry navigation, artifact identification, registry querying, evidence documentation, and the importance of maintaining evidence integrity.
-
----
-
-**Category:** Digital Forensics | Windows Forensics | Registry Analysis
-
-**Tools:** Windows Registry Editor | Command Prompt | PowerShell
-
-**Environment:** Windows Operating System
+- Windows Registry Navigation
+- Registry Hive Identification
+- Windows User Activity Analysis
+- Registry Artefact Examination
+- Application Persistence Analysis
+- Registry Export and Documentation
+- Command-Line Forensic Investigation
